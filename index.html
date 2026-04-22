@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Likya Arkeoloji Müzesi</title>
+
+<style>
+body{
+margin:0;
+font-family:Georgia;
+background:#0f0f0f;
+color:#f5e7c1;
+}
+
+header{
+padding:50px;
+text-align:center;
+background:#000;
+border-bottom:2px solid #b08d57;
+}
+
+h1{
+color:#d4af37;
+font-size:42px;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:#1c1c1c;
+padding:20px;
+border-radius:10px;
+cursor:pointer;
+border:1px solid #333;
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.03);
+border-color:#d4af37;
+}
+
+.viewer{
+display:none;
+margin:20px;
+padding:20px;
+background:#181818;
+border-radius:10px;
+border:1px solid #333;
+}
+
+button{
+margin-top:15px;
+padding:10px 15px;
+background:#7f6232;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#d4af37;
+}
+
+h2{
+color:#d4af37;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>LİKYA ARKEOLOJİ MÜZESİ</h1>
+<p>Tıkla → İçerik Açılır (PDF yok, hata yok)</p>
+</header>
+
+<div class="container">
+
+<div class="card" onclick="openContent('likya1')">
+Likya Kaya Mezarları
+</div>
+
+<div class="card" onclick="openContent('likya2')">
+Xanthos Antik Kenti
+</div>
+
+<div class="card" onclick="openContent('likya3')">
+Patara Liman Şehri
+</div>
+
+</div>
+
+<div id="viewer" class="viewer">
+<button onclick="closeContent()">Kapat</button>
+<div id="content"></div>
+</div>
+
+<script>
+
+function openContent(id){
+let text = "";
+
+if(id=="likya1"){
+text = `
+<h2>Likya Kaya Mezarları</h2>
+<p>Likya uygarlığında mezarlar kayalara oyularak inşa edilmiştir. Bu mimari anlayış, ölümden sonra yaşam inancını yansıtır.</p>
+<p>Mezar cepheleri tapınak görünümünde yapılmış, sosyal statüye göre süslenmiştir.</p>
+`;
+}
+
+if(id=="likya2"){
+text = `
+<h2>Xanthos Antik Kenti</h2>
+<p>Xanthos, Likya'nın en önemli şehirlerinden biridir ve UNESCO mirasıdır.</p>
+<p>Şehir defalarca yakılmış ancak yeniden inşa edilmiştir.</p>
+`;
+}
+
+if(id=="likya3"){
+text = `
+<h2>Patara Liman Şehri</h2>
+<p>Patara, Likya'nın ana limanıdır ve antik dönemde ticaretin merkezidir.</p>
+<p>Ayrıca Noel Baba (Aziz Nikola) geleneği ile bağlantılıdır.</p>
+`;
+}
+
+document.getElementById("content").innerHTML = text;
+document.getElementById("viewer").style.display="block";
+}
+
+function closeContent(){
+document.getElementById("viewer").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
